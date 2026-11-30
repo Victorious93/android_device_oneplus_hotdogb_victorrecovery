@@ -103,7 +103,8 @@ TARGET_KERNEL_CONFIG := hotdogb_defconfig
 TARGET_KERNEL_SOURCE := kernel/oneplus/sm8150
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := hotdogb,hotdog,hotdogg
+# Do not permit a 7T recovery zip to pass OTA asserts on a 7T Pro / 7T Pro 5G.
+TARGET_OTA_ASSERT_DEVICE := hotdogb
 
 # Platform
 TARGET_BOARD_PLATFORM := msmnile
@@ -166,8 +167,9 @@ TARGET_USES_MKE2FS := true
 
 # Encryption
 PLATFORM_VERSION := 20.1.0
-PLATFORM_SECURITY_PATCH := 2099-12-31
-VENDOR_SECURITY_PATCH := 2099-12-31
+# Never claim an invented future security patch. The actual platform/vendor
+# build must supply patch levels corresponding to the source firmware.
+# Do not use a future date as a decryption or firmware compatibility workaround.
 TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 TW_INCLUDE_FBE_METADATA_DECRYPT := true
